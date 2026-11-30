@@ -18,6 +18,8 @@ Inspirada em ferramentas de referência como [DCode](https://www.dcode.fr/) e
 *md5hashgenerator* (Dan's Tools), com o layout do site
 [carlosdelfino.eti.br](https://carlosdelfino.eti.br) (tema Airspace).
 
+> **🧪 Experimente agora → [carlosdelfino.eti.br/cryptolab](https://carlosdelfino.eti.br/cryptolab/)** — todas as ferramentas rodam 100% no navegador, sem instalação nem envio de dados.
+
 ## Conteúdo
 
 | Aba | Algoritmos |
