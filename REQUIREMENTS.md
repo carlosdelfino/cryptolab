@@ -36,12 +36,22 @@ pelo script `scripts/test-crypto.mjs` e/ou por verificação visual da página.
 - **R6.** Abas e algoritmos exigidos:
   - Cifras clássicas: **César** (com força bruta), **Vigenère**, Atbash,
     ROT13, Transposição/Rail Fence, Playfair;
+  - **Enigma** — simulador da Wehrmacht Enigma I: rotores I–V, UKW-B/C,
+    ring settings, plugboard e trace do odômetro (double-stepping);
   - **DES** (bloco + ECB, trace das 16 rodadas) e **AES-128** (trace por etapa);
+  - Cifras de fluxo: **RC4** (KSA/PRGA, keystream visível) e **ChaCha20**
+    (estado 4×4, quarter-rounds, RFC 8439 IETF);
   - Hashes: **MD5**, **SHA-1**, **SHA-256**, **SHA3-256**, **Keccak-256**,
     **RIPEMD-160** — um input gera todos os digests + demo de avalanche;
+  - KDF: **Argon2** (RFC 9106: Blake2b, matriz memory-hard, variantes
+    d/i/id — memória reduzida para uso interativo);
   - Assimétricas: **RSA**, **Diffie–Hellman**, **ElGamal**;
+  - **Ed25519** (RFC 8032): keygen por seed, assinatura EdDSA
+    determinística e verificação sobre coordenadas estendidas;
   - Blockchain: **secp256k1**, **ECDSA**, endereços **Bitcoin**
     (SHA-256→RIPEMD-160→Base58Check) e **Ethereum** (Keccak-256→EIP-55);
+  - **ZK-Proofs**: protocolo de identificação de **Schnorr**
+    (compromisso→desafio→resposta) com modo interativo e Fiat–Shamir;
   - Linha do tempo da criptografia.
 - **R7.** Google Analytics `UA-21710445-1` e AdSense
   `ca-pub-1710447158146560` (mesmos IDs do site principal).
@@ -57,8 +67,10 @@ pelo script `scripts/test-crypto.mjs` e/ou por verificação visual da página.
 
 - **R11.** `npm test` executa vetores conhecidos (DES, AES, MD5, SHA-1,
   SHA-256, SHA-3, Keccak, RIPEMD-160, RSA 61/53, DH, ElGamal, endereço
-  Bitcoin de d=1, endereço Ethereum de d=1, ECDSA) — deve passar no CI
-  antes do deploy.
+  Bitcoin de d=1, endereço Ethereum de d=1, ECDSA, Enigma AAAAA→BDZGO,
+  RC4 Wikipedia, ChaCha20 RFC 8439 §2.3.2/§2.4.2, SHA-512 e Blake2b
+  cross-check com Node crypto, Ed25519 RFC 8032 vetor 1, Argon2d/id
+  cross-check com argon2-cffi, Schnorr) — deve passar no CI antes do deploy.
 - **R12.** Arquivos-fonte levam header de autoria
   (Author/Email/WhatsApp) e JSDoc conforme `documentation-code.md`.
 - **R13.** Código organizado por domínio (`crypto/`, `components/`,
@@ -66,7 +78,7 @@ pelo script `scripts/test-crypto.mjs` e/ou por verificação visual da página.
 
 ## Critérios de aceitação
 
-- [x] 30 testes de vetores criptográficos passando (`npm test`).
+- [x] 47 testes de vetores criptográficos passando (`npm test`).
 - [x] `npm run build` gera `dist/` sem erros.
 - [x] Render visual verificado (Playwright) nas abas principais.
 - [ ] Deploy em `gh-pages` verificado em produção (depende de push + Pages ativado).
@@ -76,5 +88,6 @@ pelo script `scripts/test-crypto.mjs` e/ou por verificação visual da página.
 | Data | Versão | Descrição |
 |---|---|---|
 | 2026-11-30 | 0.1.0 | Versão inicial: 11 abas, ~20 algoritmos, CI para gh-pages |
+| 2026-11-30 | 0.2.0 | +Enigma, RC4, ChaCha20, Ed25519, Argon2, ZK-Schnorr (16 abas) |
 
 ![footer](https://capsule-render.vercel.app/api?type=waving&color=gradient&height=100&section=footer&animation=twinkling)

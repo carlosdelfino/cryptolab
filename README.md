@@ -25,12 +25,17 @@ Inspirada em ferramentas de referência como [DCode](https://www.dcode.fr/) e
 | César | Cifra de César + força bruta |
 | Vigenère | Substituição polialfabética com chave |
 | Outras Clássicas | Atbash, ROT13, Transposição (Rail Fence), Playfair |
+| Enigma | Máquina de rotores: plugboard, rotores I–V, refletores UKW-B/C, trace do odômetro |
 | DES | Bloco 64 bits, 16 rodadas Feistel visíveis, modo ECB |
 | AES | AES-128, trace por etapa (SubBytes/ShiftRows/MixColumns/AddRoundKey) |
+| RC4 & ChaCha20 | Cifras de fluxo: keystream visível, estado 4×4 do ChaCha20 |
 | Hashes | MD5, SHA-1, SHA-256, SHA3-256, Keccak-256, RIPEMD-160 + efeito avalanche |
+| Argon2 | KDF memory-hard (RFC 9106): variantes d/i/id, memória e lanes configuráveis |
 | RSA & DH | RSA com primos Miller–Rabin; acordo Diffie–Hellman |
 | ElGamal | Cifragem probabilística (c1, c2) sobre logaritmo discreto |
+| Ed25519 | Assinatura EdDSA (RFC 8032): keygen, assinar, verificar |
 | Blockchain | secp256k1, ECDSA assinar/verificar, endereços Bitcoin (Base58Check) e Ethereum (EIP-55) |
+| Conhecimento Zero | Protocolo de Schnorr: compromisso→desafio→resposta, modo Fiat–Shamir |
 | Linha do Tempo | Marcos de ~1900 a.C. até a criptografia pós-quântica (2024) |
 
 ## Stack

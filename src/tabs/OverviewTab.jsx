@@ -11,12 +11,17 @@ import FlowDiagram from '../components/FlowDiagram.jsx'
 
 const GROUPS = [
   { tab: 'César / Vigenère / Outras Clássicas', desc: 'Substituição e transposição à mão: a base histórica de tudo.', tag: 'Clássicas' },
+  { tab: 'Enigma', desc: 'A máquina de rotores da 2ª Guerra: plugboard, rotores I–V e o odômetro com double-stepping.', tag: 'Clássicas' },
   { tab: 'DES', desc: 'A rede de Feistel da IBM/NSA que padronizou a cifragem em bloco (1977).', tag: 'Simétricas' },
   { tab: 'AES', desc: 'O Rijndael — padrão mundial desde 2001, rodada a rodada visível.', tag: 'Simétricas' },
+  { tab: 'RC4 & ChaCha20', desc: 'Cifras de fluxo: do S-box de 256 bytes do RC4 aos quarter-rounds do ChaCha20.', tag: 'Simétricas' },
   { tab: 'Hashes', desc: 'MD5, SHA-1, SHA-256, Keccak-256, RIPEMD-160: digite e compare todos.', tag: 'Hashes' },
+  { tab: 'Argon2', desc: 'Hash de senhas memory-hard — vencedor da Password Hashing Competition.', tag: 'KDF' },
   { tab: 'RSA & DH', desc: 'Chave pública: fatoração (RSA) e logaritmo discreto (Diffie–Hellman).', tag: 'Assimétricas' },
   { tab: 'ElGamal', desc: 'Cifragem probabilística derivada do Diffie–Hellman (1985).', tag: 'Assimétricas' },
+  { tab: 'Ed25519', desc: 'Assinatura EdDSA sobre Curve25519 — nonce determinístico, sem risco de backdoor.', tag: 'Assinaturas' },
   { tab: 'Blockchain', desc: 'secp256k1, ECDSA, endereço Bitcoin (Base58Check) e Ethereum (Keccak/EIP-55).', tag: 'Blockchain' },
+  { tab: 'Conhecimento Zero', desc: 'Protocolo de Schnorr: prove que conhece o segredo sem revelá-lo — base dos ZK-rollups.', tag: 'ZK-Proofs' },
 ]
 
 export default function OverviewTab() {

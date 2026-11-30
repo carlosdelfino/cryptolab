@@ -21,7 +21,14 @@ import {
 import {
   derivePublicKey, bitcoinAddress, ethereumAddress, ecdsaSign, ecdsaVerify,
 } from '../src/crypto/ecc.js'
+import { enigma } from '../src/crypto/enigma.js'
+import { rc4, chacha20Block, chacha20Text, rc4DecryptHex } from '../src/crypto/stream.js'
+import { sha512 } from '../src/crypto/sha512.js'
+import { ed25519Keygen, ed25519Sign, ed25519Verify } from '../src/crypto/ed25519.js'
+import { blake2b, argon2 } from '../src/crypto/argon2.js'
+import { schnorrPublic, schnorrCommit, schnorrRespond, schnorrVerify, schnorrChallenge } from '../src/crypto/zkp.js'
 import { bytesToHex, hexToBytes, utf8ToBytes, bytesToBigint, bigintToBytes } from '../src/crypto/encoding.js'
+import { createHash } from 'node:crypto'
 
 let passed = 0
 function t(name, fn) {
@@ -148,6 +155,121 @@ t('ECDSA assina e verifica', () => {
   const sig = ecdsaSign(mh, 7n, 11n)
   assert.equal(ecdsaVerify(mh, sig, derivePublicKey(7n)), true)
   assert.equal(ecdsaVerify(sha256Bytes(utf8ToBytes('outra')), sig, derivePublicKey(7n)), false)
+})
+
+/* ---------------- Enigma ---------------- */
+t('Enigma I II III AAA UKW-B: AAAAA → BDZGO', () => {
+  const { output } = enigma('AAAAA', { rotors: ['I', 'II', 'III'], positions: [0, 0, 0], reflector: 'B' })
+  assert.equal(output, 'BDZGO')
+})
+t('Enigma auto-recíproca', () => {
+  const cfg = { rotors: ['I', 'II', 'III'], positions: [5, 10, 20], reflector: 'B', plugboard: 'AZBYCX' }
+  const enc = enigma('HELLOWORLD', cfg).output
+  assert.equal(enigma(enc, cfg).output, 'HELLOWORLD')
+})
+t('Enigma: refletor nunca mapeia letra nela mesma', () => {
+  const { trace } = enigma('THEQUICKBROWNFOX', { rotors: ['III', 'II', 'I'], positions: [0, 0, 0], reflector: 'C' })
+  for (const step of trace) assert.notEqual(step.in, step.out)
+})
+
+/* ---------------- RC4 / ChaCha20 ---------------- */
+t('RC4 vetor Wikipédia: Key/Plaintext → BBF316E8D940AF0AD3', () => {
+  const { hex: h } = rc4('Plaintext', 'Key')
+  assert.equal(h.toUpperCase(), 'BBF316E8D940AF0AD3')
+})
+t('RC4 decifra volta', () => {
+  const { hex: h } = rc4('segredo qualquer', 'chave123')
+  assert.equal(rc4DecryptHex(h, 'chave123'), 'segredo qualquer')
+})
+t('ChaCha20 bloco RFC 8439 §2.3.2', () => {
+  const key = [...Array(32).keys()].map((i) => i.toString(16).padStart(2, '0')).join('')
+  const nonce = '000000090000004a00000000'
+  const toWords = (hx) => {
+    const by = hexToBytes(hx)
+    const w = new Uint32Array(by.length / 4)
+    for (let i = 0; i < w.length; i++) w[i] = by[i * 4] | (by[i * 4 + 1] << 8) | (by[i * 4 + 2] << 16) | (by[i * 4 + 3] << 24)
+    return w
+  }
+  const { block } = chacha20Block(toWords(key), 1, toWords(nonce))
+  // RFC lista o bloco serializado (little-endian por palavra)
+  const ser = []
+  for (let i = 0; i < 4; i++) for (let b = 0; b < 4; b++) ser.push((block[i] >>> (8 * b)) & 0xff)
+  assert.equal(bytesToHex(ser), '10f1e7e4d13b5915500fdd1fa32071c4')
+})
+t('ChaCha20 cifra RFC 8439 §2.4.2', () => {
+  const key = [...Array(32).keys()].map((i) => i.toString(16).padStart(2, '0')).join('')
+  const nonce = '000000000000004a00000000'
+  const pt = "Ladies and Gentlemen of the class of '99: If I could offer you only one tip for the future, sunscreen would be it."
+  const { hex: h } = chacha20Text(pt, key, nonce)
+  assert.equal(h.slice(0, 64), '6e2e359a2568f98041ba0728dd0d6981e97e7aec1d4360c20a27afccfd9fae0b')
+})
+
+/* ---------------- SHA-512 / Ed25519 ---------------- */
+t('SHA-512("abc") confere com Node crypto', () =>
+  assert.equal(
+    bytesToHex(sha512(utf8ToBytes('abc'))),
+    createHash('sha512').update('abc').digest('hex'),
+  ))
+const ED25519_SEED1 = '9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60'
+t('Ed25519 RFC 8032 vetor 1: pubkey', () => {
+  const { publicKeyHex } = ed25519Keygen(ED25519_SEED1)
+  assert.equal(publicKeyHex, 'd75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a')
+})
+t('Ed25519 RFC 8032 vetor 1: assinatura msg vazia', () => {
+  const { signature } = ed25519Sign(new Uint8Array(0), ED25519_SEED1)
+  assert.equal(
+    signature,
+    'e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e06522490155' +
+    '5fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b',
+  )
+})
+t('Ed25519 verifica assinatura própria', () => {
+  const seed = '11'.repeat(32)
+  const { publicKeyHex } = ed25519Keygen(seed)
+  const { signature } = ed25519Sign(utf8ToBytes('mensagem'), seed)
+  assert.equal(ed25519Verify(utf8ToBytes('mensagem'), signature, publicKeyHex).valid, true)
+  assert.equal(ed25519Verify(utf8ToBytes('adulterada'), signature, publicKeyHex).valid, false)
+})
+
+/* ---------------- Blake2b / Argon2 ---------------- */
+t('Blake2b-512("abc") confere com Node crypto', () =>
+  assert.equal(
+    bytesToHex(blake2b(utf8ToBytes('abc'), 64)),
+    createHash('blake2b512').update('abc').digest('hex'),
+  ))
+t('Argon2id m=32 t=3 p=1 confere com referência', () => {
+  const { tag } = argon2({ password: 'password', salt: 'somesalt', memory: 32, iterations: 3, lanes: 1 })
+  assert.equal(tag, '6d4c5fa26a057c23e3a4f72ae34c64e71398c851f2c79464e3e670ed41b543f9')
+})
+t('Argon2d m=32 t=3 p=1 confere com referência', () => {
+  const { tag } = argon2({ password: 'password', salt: 'somesalt', memory: 32, iterations: 3, lanes: 1, type: 0 })
+  assert.equal(tag, 'fc0b95f9d43b4bcf179e2e3a256ace5dbb2040434fa38f1ea5676a747b34a1d1')
+})
+t('Argon2id m=64 t=2 p=2 confere com referência', () => {
+  const { tag } = argon2({ password: 'password', salt: 'somesalt', memory: 64, iterations: 2, lanes: 2 })
+  assert.equal(tag, '94387415dfb84ed1977465a1e8626073adf42bd4eeae1faa1dd4e23a1ff6859f')
+})
+
+/* ---------------- ZK: Schnorr ---------------- */
+t('Schnorr: x=3 r=7 c=2 → s=2 e verifica', () => {
+  const y = schnorrPublic(3n)     // 4^3 mod 23 = 18
+  assert.equal(y, 18n)
+  const t = schnorrCommit(7n)     // 4^7 mod 23 = 8
+  assert.equal(t, 8n)
+  const s = schnorrRespond(7n, 2n, 3n) // (7 + 6) mod 11 = 2
+  assert.equal(s, 2n)
+  assert.equal(schnorrVerify(t, 2n, s, y).valid, true)
+})
+t('Schnorr Fiat–Shamir não-interativo', () => {
+  const x = 5n
+  const y = schnorrPublic(x)
+  const r = 9n
+  const t = schnorrCommit(r)
+  const c = schnorrChallenge(t, y, 'contexto')
+  const s = schnorrRespond(r, c, x)
+  assert.equal(schnorrVerify(t, c, s, y).valid, true)
+  // desafio diferente → prova inválida
+  assert.equal(schnorrVerify(t, (c + 1n) % 11n, s, y).valid, false)
 })
 
 console.log(`\n${passed} testes passaram`)
