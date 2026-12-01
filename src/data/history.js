@@ -18,6 +18,8 @@ export const HISTORY = {
     basedOn: 'Substituição monoalfabética por deslocamento — um dos primeiros registros de criptografia militar documentada (Suetônio, "Vida dos Doze Césares").',
     why: 'César precisava proteger ordens militares enviadas por mensageiros que podiam ser capturados; segundo Suetônio, ele usava deslocamento de 3 posições para que "ninguém pudesse ler sem conhecer a regra".',
     usedIn: 'Hoje apenas didática e quebra-cabeças (CTFs, puzzles). Seu descendente direto é o ROT13, ainda usado em fóruns para esconder spoilers — não para segurança.',
+    broken: 'Sim — desde sempre: bastam 25 deslocamentos ou a contagem de frequência de letras; a análise de frequência de Al-Kindi (~800 d.C.) torna a quebra trivial até à mão.',
+    breakPath: 'Nada — 25 chaves possíveis e frequência visível. O espaço de chaves torna a \'quebra\' uma questão de segundos; segurança por obscuridade não é defesa.',
   },
   vigenere: {
     title: 'Cifra de Vigenère',
@@ -28,6 +30,8 @@ export const HISTORY = {
     basedOn: 'Substituição polialfabética com tabula recta — combina várias cifras de César, uma por letra da chave. Ficou conhecida como "le chiffre indéchiffrable" por 300 anos.',
     why: 'Bellaso publicou o método em 1553 para superar a fragilidade da substituição simples à análise de frequência. Vigenère descreveu em 1586 uma versão com autokey. A atribuição errada do nome persistiu.',
     usedIn: 'Só uso didático. Foi quebrada por Charles Babbage (~1846, não publicado) e formalmente por Friedrich Kasiski (1863) via repetição da chave — marco do nascimento da criptoanálise moderna.',
+    broken: 'Sim — Babbage (~1846, não publicado) e Kasiski (1863): repetições na saída revelam o tamanho da chave e cada letra dela cai numa César simples. Friedman formalizou com o índice de coincidência (1920).',
+    breakPath: 'Já quebrada: precisa-se apenas de ciphertext suficiente e testes de repetição/IC. Só sobreviveria com chave aleatória tão longa quanto o texto — o que é outro algoritmo (one-time pad), não Vigenère.',
   },
   atbash: {
     title: 'Cifra Atbash',
@@ -38,6 +42,8 @@ export const HISTORY = {
     basedOn: 'Substituição especular: a primeira letra vira a última (A↔Z), a segunda a penúltima, e assim por diante. Não usa chave.',
     why: 'Provavelmente um código simples para referências simbólicas em textos sagrados, não sigilo militar — em Jeremias, "Babel" aparece cifrada como "Sheshach".',
     usedIn: 'Estudos de história da criptografia e puzzles; exemplo clássico de substituição sem chave.',
+    broken: 'Sim — não há chave nenhuma: conhecido o método, \'decifrar\' é reaplicar o espelho; nem análise de frequência é precisa.',
+    breakPath: 'Nada — zero bits de chave. Persiste apenas como curiosidade e exercício didático.',
   },
   rot13: {
     title: 'ROT13',
@@ -48,6 +54,8 @@ export const HISTORY = {
     basedOn: 'Cifra de César com deslocamento 13 — auto-inversa: aplicar duas vezes retorna o texto original.',
     why: 'Criada para esconder respostas de piadas e spoilers sem impedir a leitura de quem quisesse ver — ofuscação intencionalmente fraca.',
     usedIn: 'Fóruns, geocaching e ofuscação leve; também como exemplo canônico de cifra auto-inversa.',
+    broken: 'Nunca foi \'seguro\' — por definição é ofuscação: reaplicar ROT13 desfaz, e isso é de propósito.',
+    breakPath: 'Aplicar a própria função. Não é um alvo de criptoanálise; nunca se prometeu sigilo.',
   },
   railfence: {
     title: 'Cifra de Transposição (Rail Fence)',
@@ -58,6 +66,8 @@ export const HISTORY = {
     basedOn: 'Transposição: as letras não mudam, apenas se rearranjam — escritas em zigue-zague sobre "trilhos" e lidas por linha.',
     why: 'Complementa a substituição: em vez de trocar letras, embaralha suas posições. Simples de executar à mão em campo.',
     usedIn: 'Didática e como bloco de construção de cifras de produto — DES e AES combinam substituição com permutação exatamente nesse espírito.',
+    broken: 'Sim — com poucos trilhos possíveis basta testá-los; e a transposição preserva a frequência das letras, facilitando anagramação.',
+    breakPath: 'Força bruta no número de trilhos + estatística de letras. Nenhum recurso significativo — segundos num computador.',
   },
   playfair: {
     title: 'Cifra Playfair',
@@ -68,6 +78,8 @@ export const HISTORY = {
     basedOn: 'Primeira cifra prática de digrafos: cifra pares de letras numa grade 5×5 montada pela palavra-chave (mesma linha → desloca; mesma coluna → desce; retângulo → troca colunas).',
     why: 'Wheatstone inventou para telégrafo; Playfair promoveu junto ao Foreign Office. Cifrar pares destrói a análise de frequência de letras isoladas.',
     usedIn: 'Usada pelos britânicos até a 1ª Guerra e por aliados na 2ª (mensagens de curta duração). Famosa no filme "O Jogo da Imitação". Hoje, só didática.',
+    broken: 'Sim — análise de frequência de digrafos; com ~600 letras de ciphertext a grade cai (técnica de Mackay, rotina na 2ª Guerra).',
+    breakPath: 'Ciphertext suficiente + estatística de pares do idioma. Hoje, hill-climbing/simulated annealing na grade resolve em segundos mesmo sem conhecer regras do texto.',
   },
   des: {
     title: 'DES / 3DES',
@@ -78,6 +90,8 @@ export const HISTORY = {
     basedOn: 'Rede de Feistel de 16 rodadas: blocos de 64 bits, chave efetiva de 56 bits, expansão E, 8 S-boxes e permutações IP/IP⁻¹.',
     why: 'Em 1973 o NBS abriu a 1ª chamada pública da história para um padrão criptográfico civil — o comércio eletrônico emergente precisava de cifragem padronizada. A IBM submeteu a Lucifer; a NSA reduziu a chave de 128 para 56 bits e redesenhou as S-boxes (motivo de suspeita por décadas — depois soube-se que resistiam à criptoanálise diferencial, ainda secreta).',
     usedIn: 'Dominou bancos, cartões e governos por 25 anos. Quebrada por força bruta em 1998 pela máquina "Deep Crack" da EFF (22h15 por chave). Seu sucessor 3DES (EDE, 3 chaves) sobreviveu no legado bancário/EMV até ser descontinuado pelo NIST em 2023.',
+    broken: 'Sim — a chave efetiva de 56 bits cai por força bruta: \'Deep Crack\' da EFF (1998, 22h15, ~US$ 250 mil) e COPACOBANA (2006, ~US$ 10 mil em FPGA, ~1 semana). Hoje, GPU/nuvem quebra em horas.',
+    breakPath: 'Dinheiro, não matemática: busca exaustiva em 2⁵⁶ chaves. O desenho (Feistel + S-boxes) nunca teve quebra estrutural relevante — o problema foi só a chave curta. O 3DES herdou ~112 bits mas foi descontinuado pelo NIST em 2023.',
   },
   aes: {
     title: 'AES (Rijndael)',
@@ -88,6 +102,8 @@ export const HISTORY = {
     basedOn: 'Rede de substituição-permutação sobre GF(2⁸): SubBytes (S-box), ShiftRows, MixColumns e AddRoundKey — 10/12/14 rodadas para chaves de 128/192/256 bits.',
     why: 'Após a queda do DES, o NIST abriu concurso público internacional (1997): 15 candidatos avaliados pela comunidade mundial por segurança, custo e desempenho em hardware e software. Rijndael venceu em 2000 e virou FIPS-197 em 2001.',
     usedIn: 'Praticamente tudo: TLS/HTTPS, Wi-Fi (WPA2/WPA3), discos (BitLocker/FileVault), VPNs, ZIP, chips (AES-NI da Intel/ARM), Signal/WhatsApp, governos (NSA aprova AES-256 para TOP SECRET).',
+    broken: 'Não — após 25 anos é o algoritmo mais auditado do mundo. Os melhores ataques públicos são teóricos: biclique (2011) reduz o AES-128 a ~2^126,1; ataques de related-key exigem um controle sobre as chaves que não existe na prática.',
+    breakPath: 'Ninguém sabe como quebrá-lo hoje. Seria preciso: uma descoberta matemática nova contra SPNs, um computador quântico em escala capaz de Grover (~2⁶⁴ iterações — ainda gigantesco), ou canal lateral na implementação (timing/power — por isso AES-NI em hardware).',
   },
   md5: {
     title: 'MD5',
@@ -98,6 +114,8 @@ export const HISTORY = {
     basedOn: 'Merkle–Damgård: padding, blocos de 512 bits, 64 operações com constantes derivadas de senos (anti-backdoor).',
     why: 'Sucessor do MD4 para assinar/verificar integridade em velocidade alta — época dos primeiros certificados digitais da RSA.',
     usedIn: 'Reinou como checksum de arquivos/downloads por décadas. Colisões práticas (2004, Wang Xiaoyun) e o ataque Flame (2012, colisão escolhida em certificado Microsoft) o aposentaram de segurança. Ainda visto em checksums não-adversariais.',
+    broken: 'Sim, completamente para integridade: colisões práticas em 2004 (Wang Xiaoyun), colisão de prefixo escolhido em 2007–2009 (Stevens) e o malware Flame (2012) forjando um certificado Microsoft.',
+    breakPath: 'Colisão: já quebrada — segundos de CPU num PC comum. Pré-imagem ainda é cara (~2^123 teórica), mas o MD5 está fora de qualquer contexto de segurança.',
   },
   sha1: {
     title: 'SHA-1',
@@ -108,6 +126,8 @@ export const HISTORY = {
     basedOn: 'Merkle–Damgård como o MD5, mas com expansão de 80 palavras e digest de 160 bits.',
     why: 'Correção da fraqueza do SHA-0 (1993) e padrão para o DSS/DSA de assinaturas governamentais americanas.',
     usedIn: 'Assinaturas, certificados e o Git (objetos endereçados por SHA-1). O ataque SHAttered do Google (2017) produziu dois PDFs com o mesmo hash — migração do Git para SHA-256 em curso.',
+    broken: 'Sim — SHAttered (2017, Google/CWI) produziu dois PDFs distintos com o mesmo digest (~110 GPU-anos); colisão de prefixo escolhido em 2020 por ~US$ 45 mil de GPU alugada. Navegadores aposentaram certificados SHA-1 em 2017.',
+    breakPath: 'Colisão: dezenas de milhares de dólares — ao alcance de empresas e nações. Pré-imagem segue ~2^160; o Git ainda o usa como endereçamento não-adversarial (migração para SHA-256 em curso).',
   },
   ripemd160: {
     title: 'RIPEMD-160',
@@ -118,6 +138,8 @@ export const HISTORY = {
     basedOn: 'Duas linhas paralelas de compressão estilo MD4 com ordens e constantes diferentes, combinadas ao final.',
     why: 'A academia europeia quis um hash aberto sem envolvimento da NSA — alternativa independente ao SHA-1.',
     usedIn: 'Endereços Bitcoin: pubkey → SHA-256 → RIPEMD-160 → Base58Check. Fora isso, pouco uso.',
+    broken: 'Parcialmente — a primeira colisão na função completa foi publicada em 2019 (~2^75 de trabalho, bem abaixo do ideal 2^80); nunca houve quebra prática massiva, mas a margem evaporou.',
+    breakPath: 'Colisão em ~2^75 operações — factível para grandes organizações. No Bitcoin ele vem depois do SHA-256, o que limita o risco prático; para projetos novos, não recomendado.',
   },
   sha256: {
     title: 'SHA-256 / SHA-2',
@@ -128,6 +150,8 @@ export const HISTORY = {
     basedOn: 'Merkle–Damgård reforçado: 64 rodadas, funções Σ com rotações, constantes tiradas de raízes quadradas e cúbicas de primos ("nothing-up-my-sleeve").',
     why: 'Família SHA-2 publicada para dar margem de segurança após sinais de fraqueza no MD5/SHA-1 — digests de 224 a 512 bits.',
     usedIn: 'Onipresente: TLS, certificados, Git (migração), HMAC, JWT, proof-of-work do Bitcoin (SHA-256 duplo) e derivação de endereços.',
+    broken: 'Não — nenhum ataque público abaixo de 2^128 (colisão) e 2^256 (pré-imagem). Constantes derivadas de raízes de primos (\'nothing-up-my-sleeve\') e décadas de auditoria sem fraqueza prática.',
+    breakPath: 'Precisaria de avanço criptoanalítico inédito sobre Merkle–Damgård, ou quântico em escala rodando Grover (~2^128 pré-imagem) — fora do alcance previsto. A segurança do Bitcoin inteiro aposta nisso.',
   },
   sha3_256: {
     title: 'SHA-3 (Keccak)',
@@ -138,6 +162,8 @@ export const HISTORY = {
     basedOn: 'Construção esponja — não é Merkle–Damgård: absorve blocos em estado de 1600 bits permutado pelo Keccak-f e "espreme" a saída.',
     why: 'Após o MD5 cair e o SHA-1 ameaçar, o NIST quis um padrão estruturalmente diferente como plano B — novo concurso público vencido pelo Keccak em 2012.',
     usedIn: 'SHA-3 formal aparece pouco; sua variante "Keccak-256" (padding original) é o hash do Ethereum: endereços, transações, estado e seletores de função.',
+    broken: 'Não — a construção esponja tem margem enorme: ataques sérios não passam de ~8 das 24 rodadas do Keccak-f.',
+    breakPath: 'Quebrar a permutação Keccak-f — aberta e auditada há 15+ anos sem fraqueza relevante. Quântico reduziria a colisão para ~2^128 — ainda seguro. É o plano B estrutural caso o SHA-2 caia.',
   },
   rsa: {
     title: 'RSA',
@@ -148,6 +174,8 @@ export const HISTORY = {
     basedOn: 'Aritmética modular: n = p·q; c = mᵉ mod n; m = cᵈ mod n, com e·d ≡ 1 mod φ(n). Segurança na fatoração de números grandes.',
     why: 'Primeira implementação prática da ideia de Diffie–Hellman (1976) de criptografia de chave pública — resolver a distribuição de chaves sem canal secreto. (Em 1997 revelou-se que Clifford Cocks, do GCHQ, descreveu esquema equivalente em 1973, sigiloso.)',
     usedIn: 'Certificados TLS, assinatura de código/documentos, PGP, chaves SSH, JWT (RS256). Para cifragem direta está cedendo lugar a ECC/PQ; para assinatura continua padrão.',
+    broken: 'Ainda não nos tamanhos modernos — mas chaves pequenas caem: RSA-768 fatorado em 2009; recorde público atual é RSA-250 (829 bits, 2020). RSA-1024 está fora de uso; 2048 é o piso.',
+    breakPath: 'Clássico: fatorar n via GNFS — inalcançável para 2048 bits (cada ~30 bits a mais quase dobra o esforço). Quântico: o algoritmo de Shor quebra trivialmente — exige milhares de qubits lógicos corrigidos (milhões físicos), fora da capacidade atual; por isso \'harvest now, decrypt later\' é risco real.',
   },
   dh: {
     title: 'Diffie–Hellman',
@@ -158,6 +186,8 @@ export const HISTORY = {
     basedOn: 'Logaritmo discreto: A = gᵃ mod p público; segredo s = Bᵃ = Aᵇ mod p.',
     why: 'Artigo "New Directions in Cryptography" inaugurou a era da chave pública — dois estranhos combinam um segredo num canal vigiado. Merkle propôs o conceito; Hellman credita a Ralph a coautoria conceitual ("Diffie–Hellman–Merkle").',
     usedIn: 'TLS 1.3 (ECDHE), SSH, Signal (X3DH usa variantes), WireGuard — base do sigilo direto (forward secrecy).',
+    broken: 'Parcial — Logjam (2015): pré-computação contra primos comuns de 512 bits quebrou conexões \'export\' e enfraqueceu primos 1024 compartilhados. Com primos ≥2048 e aleatórios segue seguro classicamente.',
+    breakPath: 'NFS com pré-computação por primo (caro uma vez, quebra muitas sessões depois) — fora de alcance para 2048 bits. Quântico: Shor resolve log discreto — mesma sentença do RSA. O ECDHE atual troca o grupo, não o problema.',
   },
   elgamal: {
     title: 'ElGamal',
@@ -168,6 +198,8 @@ export const HISTORY = {
     basedOn: 'Diffie–Hellman reciclado como cifra: ciphertext é par (gᵏ, m·yᵏ); decifra com x via c₂·(c₁ˣ)⁻¹. Aleatório por mensagem (nonce k).',
     why: 'Elgamal adaptou o acordo de chaves DH em esquema de cifragem e de assinatura — a assinatura ElGamal é o ancestral direto do DSA/ECDSA.',
     usedIn: 'GnuPG/PGP (chaves ElGamal), variantes em blockchain (criptografia threshold, ZK), votação eletrônica (Encifragem homomórfica multiplicativa) e o DSS americano, derivado dele.',
+    broken: 'Depende do grupo — herda força e fraquezas do DH no grupo escolhido (Logjam para primos fracos; Shor no futuro quântico). O esquema em si nunca teve quebra estrutural.',
+    breakPath: 'Logaritmo discreto no grupo utilizado, ou reuso do nonce k — repetir k revela a chave privada (mesmo desastre do ECDSA). Quântico em escala resolve o problema subjacente.',
   },
   ecdsa: {
     title: 'ECDSA / secp256k1',
@@ -178,6 +210,8 @@ export const HISTORY = {
     basedOn: 'Curva elíptica y² = x³ + 7 sobre campo primo secp256k1; ECDSA assina com (r, s) = ((kG).x, k⁻¹(z + r·d)).',
     why: 'ECC oferece segurança equivalente ao RSA com chaves 12× menores (256 vs 3072 bits) — vital para dispositivos móveis e, depois, blockchains. Satoshi escolheu secp256k1 (curva Koblitz, raramente usada até então) provavelmente por sua otimização de ~30% e por não ser curva NIST suspeita de backdoor.',
     usedIn: 'Assinatura de transações Bitcoin e Ethereum, TLS moderno (ECDSA/EdDSA), carteiras, smartcards — todo endereço nasce de chave secp256k1.',
+    broken: 'A curva não — a secp256k1 permanece intacta. As quebras reais foram de implementação: nonce estático da PlayStation 3 (2010, chave da Sony extraída ao vivo), RNG fraco do Android (2013, bitcoins roubados) e nonces reutilizados em geral.',
+    breakPath: 'ECDLP na secp256k1: ~2^128 operações clássicas — fora de alcance. Quântico: Shor com milhares de qubits lógicos (estimativas de milhões físicos) — pubkeys expostas e endereços reutilizados seriam os primeiros alvos.',
   },
   btcAddress: {
     title: 'Endereço Bitcoin',
@@ -188,6 +222,8 @@ export const HISTORY = {
     basedOn: 'secp256k1 → pubkey → SHA-256 → RIPEMD-160 → +versão 0x00 → checksum SHA-256 duplo → Base58Check.',
     why: 'Base58 evita caracteres ambíguos (0/O, I/l) na digitação humana; RIPEMD-160 encurta a chave para 160 bits; o checksum detecta erros de digitação.',
     usedIn: 'Todo endereço "1..." (P2PKH legado) da rede Bitcoin — bilhões de dólares guardados por este pipeline.',
+    broken: 'Não enquanto pipeline — mas a cadeia tem dois elos atacáveis: se a pubkey já foi revelada (endereço reutilizado após gasto), cai ao ECDLP; e o RIPEMD-160 tem colisão, embora atacar um endereço exija pré-imagem (~2^160).',
+    breakPath: 'Hoje: descobrir a privada de uma pubkey exposta (~2^128, impossível) — colisões não servem, é preciso achar a pré-imagem exata. Futuro: Shor contra pubkeys expostas é o risco real para saldos antigos (~25% do supply em endereços com pubkey visível).',
   },
   ethAddress: {
     title: 'Endereço Ethereum',
@@ -198,6 +234,8 @@ export const HISTORY = {
     basedOn: 'secp256k1 → pubkey não-comprimida → Keccak-256 → últimos 20 bytes → checksum EIP-55 (maiúsculas pelo hash).',
     why: 'Ethereum adotou Keccak-256 antes da padronização final do SHA-3 (por isso o "Keccak" legado, não FIPS 202). O EIP-55 adiciona checksum via capitalização sem aumentar o tamanho.',
     usedIn: 'Endereços 0x de contas e contratos — Ethereum e todas as redes EVM (Polygon, BNB Chain, Arbitrum...).',
+    broken: 'Não — mesma base secp256k1 + Keccak-256 íntegros. Roubos em Ethereum sempre vieram de chave vazada, phishing ou bug de contrato — nunca de criptoanálise do esquema.',
+    breakPath: 'Recuperar a privada da pubkey (ECDLP/Shor) ou pré-imagem do Keccak-256 (~2^160) para forjar endereço igual — ambos fora de alcance; o quântico é a fronteira.',
   },
   enigma: {
     title: 'Máquina Enigma',
@@ -208,6 +246,8 @@ export const HISTORY = {
     basedOn: 'Cifra polialfabética eletromecânica: plugboard (Steckerbrett) + 3 rotores com fiação única + refletor (Umkehrwalze). Cada tecla avança rotores como um odômetro — a chave efetiva muda a cada letra, com ~158 quintilhões de configurações diárias.',
     why: 'Scherbius patenteou a cifragem por rotores para uso comercial; os militares alemães a adotaram por considerar matematicamente inquebrável — a chave diária exigia testar trilhões de combinações à mão.',
     usedIn: 'Comunicações militares nazistas. A quebra polonesa (1932, Rejewski explorou a repetição da chave de mensagem) e as "bombas" de Turing em Bletchley Park encurtaram a guerra em estimados 2 anos e fundaram a computação moderna (Colossus). Falhas: o refletor impedia uma letra se mapear nela mesma — ponto de apoio dos cribs.',
+    broken: 'Sim — Rejewski (1932) explorou a repetição da chave de mensagem; depois Turing/Bletchley Park com \'bombas\' eletromecânicas + cribs (trechos conhecidos, como relatórios meteorológicos), amplificados pelo refletor nunca mapear uma letra nela mesma.',
+    breakPath: 'Foi quebrada com teoria de grupos + máquinas de força bruta especializadas + falhas operacionais alemãs. Hoje um computador comum a derrota por completo — o ciclo dos rotores é curto e o espaço de chaves cede a ataques de texto conhecido.',
   },
   rc4: {
     title: 'RC4 (Rivest Cipher 4 / "Ron\'s Code")',
@@ -218,6 +258,8 @@ export const HISTORY = {
     basedOn: 'Cifra de fluxo: KSA embaralha um S-box de 256 bytes com a chave; o PRGA troca bytes e devolve o keystream, XORado ao texto. Extremamente simples (~10 linhas) e rápido em software.',
     why: 'Rivest o desenhou para ser o mais rápido possível em software da época. Era segredo industrial da RSA Data Security até um post anônimo publicar o algoritmo na Usenet — confirmado como genuíno, virou "ARC4/ARCFOUR".',
     usedIn: 'WEP e WPA (Wi-Fi), TLS antigo, MS-CHAP, PDF antigo. Vieses estatísticos no keystream (Fluhrer–Mantin–Shamir, 2001) quebraram o WEP na prática; vieses de byte (2013–2015) o expulsaram do TLS.',
+    broken: 'Sim — vieses no keystream: FMS (2001) recupera chaves WEP em minutos; vieses de byte (AlFardan et al., 2013) e ataques em TLS levaram o IETF a bani-lo em 2015 (RFC 7465).',
+    breakPath: 'Estatística sobre milhões de ciphertexts com a mesma chave (viés dos primeiros bytes do keystream) — trivial hoje; foi abandonado, não precisa de nova quebra.',
   },
   chacha20: {
     title: 'ChaCha20',
@@ -228,6 +270,8 @@ export const HISTORY = {
     basedOn: 'Cifra de fluxo sobre matriz 4×4 de palavras de 32 bits: constantes "expand 32-byte k", chave de 256 bits, contador e nonce; 20 rodadas de add-rotate-xor (quarter-rounds) em colunas e diagonais — sem tabelas de consulta, imune a timing attacks.',
     why: 'Evolução do Salsa20 (2005), adicionando difusão mais rápida. DJB projetou uma cifra de software rápida, constante no tempo e sem S-boxes — resposta à necessidade de criptografia segura em CPUs sem AES-NI (celulares, microcontroladores).',
     usedIn: 'TLS 1.3 (ChaCha20-Poly1305, o AEAD que o Google empurrou para mobile), WireGuard, OpenSSH, /dev/urandom do Linux (ChaCha12/20), backups e qualquer plataforma sem AES em hardware.',
+    broken: 'Não — a melhor criptoanálise pública alcança ~7 das 20 rodadas com custo pouco abaixo do trivial; a margem é enorme e o design sem tabelas o torna imune a timing attacks por construção.',
+    breakPath: 'Exigiria avanço inédito contra ARX (add-rotate-xor) — ou falha de implementação/reuso de nonce: repetir nonce com a mesma chave entrega o keystream, como em toda cifra de fluxo.',
   },
   ed25519: {
     title: 'Ed25519 (EdDSA)',
@@ -238,6 +282,8 @@ export const HISTORY = {
     basedOn: 'EdDSA sobre a curva twisted Edwards equivalente à Curve25519 (p = 2²⁵⁵−19). Nonce determinístico: r = SHA-512(prefixo‖mensagem) — elimina a falha de nonce repetida que afundou o ECDSA do PlayStation 3.',
     why: 'Responder às falhas práticas do ECDSA: vazamento de chave por nonce fraco/repetido (hack da PS3, 2010; nonces OpenSSL Debian), curvas NIST suspeitas e verificação lenta. Curva25519 é "nothing-up-my-sleeve": parâmetros derivados de primos pequenos, sem escolhas arbitrárias.',
     usedIn: 'OpenSSH (chave padrão), Signal/WhatsApp, Tor, Solana/Cardano/Polkadot (blockchains usam Ed25519 em vez de ECDSA), certificados modernos, Minisign.',
+    broken: 'Não — nem a curva (ECDLP ~2^128) nem o esquema EdDSA. O design elimina os vetores que derrubaram o ECDSA: nonce determinístico, curva rígida sem backdoors e verificação completa.',
+    breakPath: 'Shor num computador quântico grande é a ameaça declarada. Classicamente, quebrar o ECDLP na Curve25519 exigiria avanço matemático inédito — sem sinal em 15+ anos de escrutínio.',
   },
   argon2: {
     title: 'Argon2',
@@ -248,6 +294,8 @@ export const HISTORY = {
     basedOn: 'KDF memory-hard: preenche uma matriz de blocos de 1 KiB com compressões Blake2b (permutação P com multiplicação), reescrita t vezes com referências dependentes da senha (Argon2d), independentes (Argon2i) ou híbridas (Argon2id). O custo dominante é memória, não CPU.',
     why: 'GPUs e ASICs dizimavam PBKDF2/bcrypt — paralelismo barato para senhas curtas. A PHC (2013–2015) buscou um KDF onde atacar exige a mesma memória do defensor: o Argon2 torna o custo de hardware do atacante proporcional ao do servidor.',
     usedIn: 'Hash de senhas em aplicações modernas (padrão recomendado OWASP sobre bcrypt/scrypt), derivação de chaves de carteiras cripto, LUKS/dm-crypt, proof-of-work experimental (ex.: cadeias memory-hard).',
+    broken: 'Não — a construção é considerada sólida; há resultados acadêmicos de \'trade-off\' (Alwen–Blocki) mostrando custo de memória efetivo menor que o ideal em certos parâmetros — mitigados na versão 1.3 e na variante id.',
+    breakPath: 'O \'rompimento\' real é dicionário de senhas: bases de senhas vazadas + regras de mutação derrubam senhas fracas em qualquer KDF. Para o esquema em si seria preciso quebrar o Blake2b ou a estratégia memory-hard — sem candidato público. A defesa verdadeira é senha forte + parâmetros OWASP.',
   },
   zkp: {
     title: 'Prova de Conhecimento Zero (Schnorr)',
@@ -258,6 +306,8 @@ export const HISTORY = {
     basedOn: 'Protocolo sigma: Peggy prova conhecer x com y = gˣ sem revelá-lo — compromisso t = gʳ, desafio c, resposta s = r + c·x; Victor só verifica gˢ = t·yᶜ. As três propriedades: completude, robustez (soundness) e conhecimento zero (o verificador pode simular transcrições falsas).',
     why: 'GMR formalizaram em 1985 a ideia de provar sem revelar — resolver autenticação sem expor segredos. Schnorr simplificou para identificação prática; Fiat–Shamir converteu em assinatura. É o tijolo elementar de bulletproofs, zk-SNARKs e zk-STARKs.',
     usedIn: 'Autenticação e assinaturas de Schnorr (BIP-340 no Bitcoin, Taproot), ZK-rollups do Ethereum (zkSync, StarkNet, Polygon zkEVM — escalabilidade com provas de execução), provas de reserva de exchanges e identidade auto-soberana.',
+    broken: 'O protocolo não — completude, robustez e conhecimento zero são teoremas provados, não conjecturas. O que quebra são as bases: se o log discreto cair, qualquer um forja provas.',
+    breakPath: 'Shor em computador quântico em escala resolveria o log discreto e acabaria com a robustez. Na prática, falham implementações: reuso de r revela x (s₁−s₂ = (c₁−c₂)·x mod q) e desafio previsível anula o protocolo — por isso Fiat–Shamir amarra tudo via hash.',
   },
 }
 

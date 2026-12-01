@@ -9,7 +9,7 @@
 import React from 'react'
 
 /**
- * @param {{ data: { title: string, year: string, creator: string, organizations: string, status: string, basedOn: string, why: string, usedIn: string } }} props
+ * @param {{ data: { title: string, year: string, creator: string, organizations: string, status: string, basedOn: string, why: string, usedIn: string, broken: string, breakPath: string } }} props
  */
 export default function HistoryCard({ data }) {
   const broken = /quebrad|insegur|histórica|obfusca/i.test(data.status)
@@ -39,6 +39,10 @@ export default function HistoryCard({ data }) {
       <p>{data.basedOn}</p>
       <h4>Onde é mais usado</h4>
       <p>{data.usedIn}</p>
+      <h4>Já foi quebrado?</h4>
+      <p>{data.broken}</p>
+      <h4>O que é preciso para quebrá-lo</h4>
+      <p>{data.breakPath}</p>
     </section>
   )
 }

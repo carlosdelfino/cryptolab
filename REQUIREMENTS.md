@@ -31,7 +31,8 @@ pelo script `scripts/test-crypto.mjs` e/ou por verificação visual da página.
       resultado com botão copiar);
   (b) diagrama de blocos dos estágios do processo criptográfico;
   (c) card de história com criador, ano, empresas/instituições, por que foi
-      desenvolvido, em que pesquisa se baseia e onde é mais usado;
+      desenvolvido, em que pesquisa se baseia, onde é mais usado, se já foi
+      quebrado e o que é preciso para quebrá-lo (perspectiva de criptoanálise);
   (d) badge de status de segurança (quebrado/legado/padrão atual).
 - **R6.** Abas e algoritmos exigidos:
   - Cifras clássicas: **César** (com força bruta), **Vigenère**, Atbash,
